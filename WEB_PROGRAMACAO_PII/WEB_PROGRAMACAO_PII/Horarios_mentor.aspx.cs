@@ -54,7 +54,7 @@ namespace WEB_PROGRAMACAO_PII
         }
         private void carregarHorarios()
         {
-            int id_aluno = 1;
+            int id_aluno = Convert.ToInt32(Session["id_aluno"]);
             string cs = ConfigurationManager.ConnectionStrings["MinhaConexao"].ConnectionString;
             SqlConnection conexao = new SqlConnection(cs);
             try
@@ -95,7 +95,7 @@ namespace WEB_PROGRAMACAO_PII
                     SqlConnection conexao = new SqlConnection(cs);
                     try
                     {
-                        int id_aluno = 1;
+                        int id_aluno = Convert.ToInt32(Session["id_aluno"]);
                         conexao.Open();
                         SqlCommand comando = new SqlCommand("EXEC RemoverDisponibilidade @id_disponibilidade, @id_aluno", conexao);
                         comando.Parameters.AddWithValue("@id_disponibilidade", id_disponibilidade);
@@ -155,10 +155,16 @@ namespace WEB_PROGRAMACAO_PII
                     lblMensagem.Text = "Os horários devem ter uma duração de 50 minutos!";
                     return;
                 }
-             }
+                
+            }
+            if (validacaoHorarios())
+            {
+                lblMensagem.Text = "Horários sobrepostos!";
+                return;
+            }
                 string cs = ConfigurationManager.ConnectionStrings["MinhaConexao"].ConnectionString;
                 SqlConnection conexao = new SqlConnection(cs);
-                int id_aluno = 1;
+                int id_aluno = Convert.ToInt32(Session["id_aluno"]);
                 try
                 {
                     conexao.Open();
@@ -166,8 +172,7 @@ namespace WEB_PROGRAMACAO_PII
                     {
                         if (tabela.Rows[i]["id_disponibilidade"] == DBNull.Value)
                         {
-                            SqlCommand comando = new SqlCommand("EXEC InserirDisponibilidade @dia_semana, @inicio, @fim, @id_aluno", conexao);
-                            comando.CommandType = CommandType.StoredProcedure;
+                            SqlCommand comando = new SqlCommand("EXEC InserirDisponibilidade @dia_semana=@dia_semana, @inicio=@inicio, @fim=@fim, @id_aluno=@id_aluno", conexao);
 
                             comando.Parameters.AddWithValue("@dia_semana", tabela.Rows[i]["dia_semana"]);
                             comando.Parameters.AddWithValue("@inicio", tabela.Rows[i]["inicio"]);
@@ -179,7 +184,6 @@ namespace WEB_PROGRAMACAO_PII
                         else
                         {
                             SqlCommand comando = new SqlCommand("EXEC AtualizarDisponibilidade @id_disponibilidade, @dia_semana, @inicio, @fim, @id_aluno", conexao);
-                            comando.CommandType = CommandType.StoredProcedure;
 
                             comando.Parameters.AddWithValue("@id_disponibilidade", tabela.Rows[i]["id_disponibilidade"]);
                             comando.Parameters.AddWithValue("@dia_semana", tabela.Rows[i]["dia_semana"]);
@@ -195,6 +199,30 @@ namespace WEB_PROGRAMACAO_PII
                 {
                     conexao.Close();
                 }
+            carregarHorarios();
+            lblMensagem.Text = "Agenda salva com sucesso!";
+        }
+        private bool validacaoHorarios()
+        {
+            DataTable tabela = (DataTable)ViewState["tabela"];
+            for (int i = 0; i < tabela.Rows.Count; i++)
+            {
+                for (int j = 0; j < tabela.Rows.Count; j++)
+                {
+                    if (i != j && tabela.Rows[i]["dia_semana"].ToString() == tabela.Rows[j]["dia_semana"].ToString())
+                    {
+                        TimeSpan inicio1 = (TimeSpan)tabela.Rows[i]["inicio"];
+                        TimeSpan fim1 = (TimeSpan)tabela.Rows[i]["fim"];
+                        TimeSpan inicio2 = (TimeSpan)tabela.Rows[j]["inicio"];
+                        TimeSpan fim2 = (TimeSpan)tabela.Rows[j]["fim"];
+                        if ((inicio1 < fim2) && (inicio2 < fim1))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
         }
     }
 }

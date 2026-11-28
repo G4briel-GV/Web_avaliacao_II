@@ -488,7 +488,7 @@
         <section class="secao-hero" aria-labelledby="titulo-hero">
           <img
             class="hero-imagem-fundo"
-            src="biblioteca.jpg"
+            src="biblioteca_2.jpg"
             alt="Biblioteca"
           />
           <div class="hero-overlay" aria-hidden="true"></div>

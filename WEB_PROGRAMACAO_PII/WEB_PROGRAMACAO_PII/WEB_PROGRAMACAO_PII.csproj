@@ -74,6 +74,7 @@
       <DependentUpon>BancoDados.mdf</DependentUpon>
     </Content>
     <Content Include="biblioteca.jpg" />
+    <Content Include="biblioteca_2.jpg" />
     <Content Include="ConfirmaMentoria.aspx" />
     <Content Include="cps_img.jpg" />
     <Content Include="Diretoria.aspx" />

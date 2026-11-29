@@ -28,25 +28,33 @@ namespace TelaAluno
 
         private void CarregarProximaMentoria()
         {
+            DateTime hoje = DateTime.Today;
+            TimeSpan horaAtual = DateTime.Now.TimeOfDay;
+
             string sql = @"SELECT TOP 1
-                               mat.nome AS nome_disciplina,
-                               mentor.nome AS nome_mentor,
-                               m.data,
-                               m.hora_inicio,
-                               m.hora_final,
-                               m.status
-                           FROM Mentoria m
-                           INNER JOIN Materia mat ON m.id_materia = mat.id_materia
-                           INNER JOIN Aluno mentor ON m.id_mentor = mentor.id_aluno
-                           WHERE m.id_aluno = @idAluno
-                             AND m.data = '2026-11-26'
-                             AND m.status <> 'Cancelada'
-                           ORDER BY m.data ASC, m.hora_inicio ASC";
+                        mat.nome AS nome_disciplina,
+                        mentor.nome AS nome_mentor,
+                        m.data,
+                        m.hora_inicio,
+                        m.hora_final,
+                        m.status
+                    FROM Mentoria m
+                    INNER JOIN Materia mat ON m.id_materia = mat.id_materia
+                    INNER JOIN Aluno mentor ON m.id_mentor = mentor.id_aluno
+                    WHERE m.id_aluno = @idAluno
+                      AND m.status <> 'Cancelada'
+                      AND (
+                            m.data > @hoje
+                            OR (m.data = @hoje AND m.hora_final >= @horaAtual)
+                          )
+                    ORDER BY m.data ASC, m.hora_inicio ASC";
 
             using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.Add("@idAluno", SqlDbType.Int).Value = Convert.ToInt32(Session["id_aluno"]);
+                cmd.Parameters.Add("@hoje", SqlDbType.Date).Value = hoje;
+                cmd.Parameters.Add("@horaAtual", SqlDbType.Time).Value = horaAtual;
 
                 conn.Open();
                 using (SqlDataReader dr = cmd.ExecuteReader())

@@ -94,7 +94,7 @@
             color: #64747c;
         }
 
-        .pagina-controle-mentorias .btn-sair {
+        .pagina-controle-mentorias .btn-alterar {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -113,7 +113,7 @@
             color: var(--m3-schemes-on-primary, #ffffff);
         }
 
-        .pagina-controle-mentorias .btn-sair:hover {
+        .pagina-controle-mentorias .btn-alterar:hover {
             background-color: #920c08;
         }
 
@@ -480,7 +480,7 @@
                             <span class="perfil-titulo">Diretoria do curso</span>
                             <span class="perfil-subtitulo">Acesso administrativo</span>
                         </div>
-                        <asp:Button ID="btnSair" runat="server" Text="Sair" CssClass="btn-sair" OnClick="btnSair_Click" />
+                        <asp:Button ID="btnAlterarAluno" runat="server" Text="Alterar Aluno" CssClass="btn-alterar" OnClick="btnAlterarAluno_Click" />
                     </div>
                 </div>
             </header>
@@ -503,51 +503,7 @@
                                 Acompanhe os agendamentos, presenças e habilite alunos como mentores.
                             </p>
                         </div>
-                        <asp:Button
-                            ID="btnAbrirCadastroMentor"
-                            runat="server"
-                            Text="+ Cadastrar mentor"
-                            CssClass="btn-primario"
-                            OnClick="btnAbrirCadastroMentor_Click"
-                        />
                     </section>
-
-                    <!-- Painel retrátil para habilitar aluno como mentor via RA + TextBox de Disciplina -->
-                    <asp:Panel ID="pnlCadastroMentor" runat="server" Visible="false" CssClass="card-cadastro-mentor">
-                        <h2 class="card-cadastro-titulo">Habilitar aluno como mentor</h2>
-                        <p class="card-cadastro-subtitulo">
-                            Informe o RA do aluno matriculado e digite a disciplina. Ele manterá o acesso de aluno para agendar outras matérias.
-                        </p>
-
-                        <div class="form-cadastro-grid">
-                            <div class="campo-filtro">
-                                <label for="txtRaMentor" class="campo-label">RA do aluno</label>
-                                <asp:TextBox
-                                    ID="txtRaMentor"
-                                    runat="server"
-                                    ClientIDMode="Static"
-                                    CssClass="campo-controle"
-                                    placeholder="Digite o RA do aluno...">
-                                </asp:TextBox>
-                            </div>
-
-                            <div class="campo-filtro">
-                                <label for="txtDisciplinaMentor" class="campo-label">Disciplina da mentoria</label>
-                                <asp:TextBox
-                                    ID="txtDisciplinaMentor"
-                                    runat="server"
-                                    ClientIDMode="Static"
-                                    CssClass="campo-controle"
-                                    placeholder="Ex: Banco de Dados, Lógica...">
-                                </asp:TextBox>
-                            </div>
-
-                            <asp:Button ID="btnSalvarMentor" runat="server" Text="Confirmar mentor" CssClass="btn-buscar" OnClick="btnSalvarMentor_Click" />
-                            <asp:Button ID="btnCancelarMentor" runat="server" Text="Cancelar" CssClass="btn-limpar" OnClick="btnCancelarMentor_Click" />
-                        </div>
-
-                        <asp:Label ID="lblMensagemMentor" runat="server" Visible="false" CssClass="feedback-cadastro"></asp:Label>
-                    </asp:Panel>
 
                     <!-- Barra de filtros: Busca por nome do Aluno + DropDownList de Mentor -->
                     <div class="barra-filtros" aria-label="Filtrar mentorias">

@@ -91,7 +91,11 @@ namespace WEB_PROGRAMACAO_PII
             {
                 Session["id_coordenacao"] = Convert.ToInt32(resultado.Rows[0]["id_coordenacao"]);
                 Session["tipo_usuario"] = "coordenacao";
-                Response.Redirect("Diretoria.aspx", false);
+                if (destino == null || destino == "")
+                {
+                    destino = "Diretoria.aspx";
+                }
+                Response.Redirect(destino, false);
                 Context.ApplicationInstance.CompleteRequest();
             }
             else

@@ -19,7 +19,7 @@ namespace WEB_PROGRAMACAO_PII
                 // Verifica se existe uma sessão ativa e se o perfil logado é realmente "coordenacao"
                 if (Session["tipo_usuario"] == null || Session["tipo_usuario"].ToString() != "coordenacao")
                 {
-                    Response.Redirect("Login.aspx");
+                    Response.Redirect("Login.aspx?returnUrl=" + Server.UrlEncode(Request.RawUrl));
                     return;
                 }
             }

@@ -77,6 +77,7 @@
     <Content Include="biblioteca_2.jpg" />
     <Content Include="ConfirmaMentoria.aspx" />
     <Content Include="cps_img.jpg" />
+    <Content Include="Diretor2.aspx" />
     <Content Include="Diretoria.aspx" />
     <Content Include="FATEC.png" />
     <Content Include="fatec_cruzeiro.jpg" />
@@ -102,6 +103,13 @@
     </Compile>
     <Compile Include="ConfirmaMentoria.aspx.designer.cs">
       <DependentUpon>ConfirmaMentoria.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Diretor2.aspx.cs">
+      <DependentUpon>Diretor2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Diretor2.aspx.designer.cs">
+      <DependentUpon>Diretor2.aspx</DependentUpon>
     </Compile>
     <Compile Include="Diretoria.aspx.cs">
       <DependentUpon>Diretoria.aspx</DependentUpon>

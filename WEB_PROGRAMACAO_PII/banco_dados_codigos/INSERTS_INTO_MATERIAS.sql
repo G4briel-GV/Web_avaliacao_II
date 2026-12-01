@@ -1,0 +1,2 @@
+﻿INSERT INTO Materia (nome)
+VALUES ('lógica de programação'), ('matemática discreta'), ('estrutura de dados'), ('banco de dados'), ('redes de computadores'), ('engenharia de software'), ('sistemas operacionais'), ('Web programação');

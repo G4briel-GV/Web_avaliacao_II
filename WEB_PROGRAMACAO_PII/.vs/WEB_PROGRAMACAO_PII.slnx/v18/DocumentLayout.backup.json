@@ -104,6 +104,7 @@
               "RelativeToolTip": "WEB_PROGRAMACAO_PII\\Principal.aspx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
               "WhenOpened": "2026-11-28T19:36:20.249Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -114,9 +115,9 @@
               "RelativeDocumentMoniker": "WEB_PROGRAMACAO_PII\\Diretoria.aspx",
               "ToolTip": "C:\\Users\\huber\\Desktop\\Courses\\FATEC\\ADS_2S\\PWeb\\A001_P_II\\Web_avaliacao_II\\WEB_PROGRAMACAO_PII\\WEB_PROGRAMACAO_PII\\Diretoria.aspx",
               "RelativeToolTip": "WEB_PROGRAMACAO_PII\\Diretoria.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
               "WhenOpened": "2026-11-28T19:21:10.604Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -144,6 +145,7 @@
               "ViewState": "AgIAABwAAAAAAAAAAAAAADUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-29T13:32:00.814Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -157,6 +159,7 @@
               "ViewState": "AgIAAE0AAAAAAAAAAAAAAFcAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-29T13:34:46.83Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -169,6 +172,7 @@
               "RelativeToolTip": "WEB_PROGRAMACAO_PII\\TelaAluno.aspx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
               "WhenOpened": "2026-11-27T16:45:08.246Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

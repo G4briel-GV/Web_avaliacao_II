@@ -66,12 +66,13 @@
       .pagina-mentoria-detalhes .cabecalho-acoes {
         display: flex;
         align-items: center;
-        gap: 64px;
+        gap: 36px;
       }
 
       .pagina-mentoria-detalhes .nav-mentor {
         display: flex;
         align-items: center;
+        gap: 28px;
       }
 
       .pagina-mentoria-detalhes .nav-link {
@@ -86,6 +87,11 @@
         color: #465d67;
         white-space: nowrap;
         text-decoration: none;
+        transition: color 0.15s ease;
+      }
+
+      .pagina-mentoria-detalhes .nav-link:hover {
+        color: #ad0f0a;
       }
 
       .pagina-mentoria-detalhes .nav-link--ativo::after {
@@ -98,22 +104,21 @@
         background-color: #ad0f0a;
       }
 
-      .pagina-mentoria-detalhes .btn-perfil {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        padding: 0;
-        background: transparent;
+      .pagina-mentoria-detalhes .btn-sair {
+        background-color: #ad0f0a;
+        color: #ffffff;
         border: none;
-        border-radius: 50%;
+        border-radius: 6px;
+        padding: 9px 18px;
+        font-family: "Arimo-Bold", Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
         cursor: pointer;
+        transition: filter 0.15s ease;
       }
 
-      .pagina-mentoria-detalhes .perfil-do-usuario {
-        width: 40px;
-        height: 40px;
+      .pagina-mentoria-detalhes .btn-sair:hover {
+        filter: brightness(0.92);
       }
 
       .pagina-mentoria-detalhes .conteudo-principal {
@@ -192,7 +197,27 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 18px 24px 12px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 18px 24px 14px;
+      }
+
+      .pagina-mentoria-detalhes .cabecalho-controles {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .pagina-mentoria-detalhes .filtro-select {
+        height: 32px;
+        padding: 4px 10px;
+        border: 1px solid #dde3e6;
+        border-radius: 5px;
+        background-color: #ffffff;
+        font-family: "Arimo-Regular", Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        color: #465d67;
+        cursor: pointer;
       }
 
       .pagina-mentoria-detalhes .tabela-wrapper {
@@ -237,7 +262,7 @@
       }
 
       .pagina-mentoria-detalhes .tabela-alunos td {
-        padding: 10px 16px;
+        padding: 11px 16px;
         border-bottom: 1px solid #e4e8ea;
         vertical-align: middle;
       }
@@ -264,11 +289,30 @@
         white-space: nowrap;
       }
 
+      .pagina-mentoria-detalhes .celula-mentoria {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .pagina-mentoria-detalhes .mentoria-materia {
+        font-family: "Arimo-Bold", Helvetica, Arial, sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        color: #465d67;
+      }
+
+      .pagina-mentoria-detalhes .mentoria-data {
+        font-size: 12px;
+        color: #64747c;
+        white-space: nowrap;
+      }
+
       .pagina-mentoria-detalhes .grupo-situacao {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 26px;
+        gap: 20px;
       }
 
       .pagina-mentoria-detalhes .btn-situacao {
@@ -276,15 +320,16 @@
         align-items: center;
         justify-content: center;
         width: 96px;
-        height: 25px;
-        border: none;
+        height: 26px;
+        border: 1px solid transparent;
         border-radius: 4px;
         font-family: "Arimo-Bold", Helvetica, Arial, sans-serif;
         font-weight: 700;
         font-size: 12px;
         line-height: 16px;
+        text-decoration: none;
         cursor: pointer;
-        transition: filter 0.15s ease;
+        transition: all 0.15s ease;
       }
 
       .pagina-mentoria-detalhes .btn-situacao:hover {
@@ -296,32 +341,48 @@
         color: #34694c;
       }
 
+      .pagina-mentoria-detalhes .btn-situacao--presente-ativo {
+        background-color: #34694c;
+        color: #ffffff;
+        box-shadow: 0 1px 3px rgba(52, 105, 76, 0.35);
+      }
+
       .pagina-mentoria-detalhes .btn-situacao--ausente {
         background-color: #fbe4e2;
         color: #ad0f0a;
       }
 
+      .pagina-mentoria-detalhes .btn-situacao--ausente-ativo {
+        background-color: #ad0f0a;
+        color: #ffffff;
+        box-shadow: 0 1px 3px rgba(173, 15, 10, 0.35);
+      }
+
+      .pagina-mentoria-detalhes .estado-vazio {
+        padding: 32px 24px;
+        text-align: center;
+        font-size: 14px;
+        color: #64747c;
+      }
+
       .pagina-mentoria-detalhes .rodape-tabela-alunos {
         display: flex;
         align-items: center;
-        justify-content: center;
-        padding: 4px 0 8px;
+        justify-content: space-between;
+        padding: 10px 24px;
+        background-color: #fcfdfd;
+        border-top: 1px solid #f0f2f4;
+        min-height: 22px;
       }
 
-      .pagina-mentoria-detalhes .btn-ver-mais {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 2px;
-        background: transparent;
-        border: none;
-        cursor: pointer;
+      .pagina-mentoria-detalhes .mensagem-status {
+        font-family: "Arimo-Bold", Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        color: #34694c;
       }
 
-      .pagina-mentoria-detalhes .seta {
-        width: 31px;
-        height: 31px;
-        aspect-ratio: 1;
+      .pagina-mentoria-detalhes .mensagem-status--erro {
+        color: #ad0f0a;
       }
 
       @media (max-width: 1024px) {
@@ -336,11 +397,11 @@
 
       @media (max-width: 640px) {
         .pagina-mentoria-detalhes .cabecalho-acoes {
-          gap: 20px;
+          gap: 16px;
         }
 
         .pagina-mentoria-detalhes .grupo-situacao {
-          gap: 12px;
+          gap: 10px;
         }
       }
     </style>
@@ -362,18 +423,15 @@
 
                 <div class="cabecalho-acoes">
                   <nav class="nav-mentor" aria-label="Navegação do mentor">
-                    <a href="#minhas-mentorias" class="nav-link nav-link--ativo">
+                    <a href="Mentor.aspx" class="nav-link nav-link--ativo">
                       Minhas mentorias
+                    </a>
+                    <a href="Horarios_mentor.aspx" class="nav-link">
+                      Meus horários
                     </a>
                   </nav>
 
-                  <button type="button" class="btn-perfil" aria-label="Perfil do usuário">
-                    <img
-                      class="perfil-do-usuario"
-                      src="img/perfil-do-usu-rio.svg"
-                      alt=""
-                    />
-                  </button>
+                  <asp:Button ID="btnSair" runat="server" Text="Sair" CssClass="btn-sair" OnClick="btnSair_Click" CausesValidation="false" />
                 </div>
               </div>
             </header>
@@ -390,7 +448,7 @@
                   <div class="topo-pagina-textos">
                     <h1 class="titulo-pagina">Detalhes da mentoria</h1>
                     <p class="subtitulo-pagina">
-                      Acompanhe as informações, os encontros e os alunos desta mentoria.
+                      Acompanhe os alunos agendados e registre a presença ou ausência em cada encontro.
                     </p>
                   </div>
                 </section>
@@ -400,16 +458,30 @@
                     <h2 id="titulo-lista-alunos" class="card-secao-titulo">
                       Lista de Alunos
                     </h2>
-                    <asp:Label ID="lblTotalAlunos" runat="server" CssClass="card-secao-meta" Text="0 alunos"></asp:Label>
+                    <div class="cabecalho-controles">
+                      <asp:DropDownList ID="ddlFiltroStatus" runat="server" CssClass="filtro-select" AutoPostBack="true" OnSelectedIndexChanged="ddlFiltroStatus_SelectedIndexChanged">
+                          <asp:ListItem Text="Todos os status" Value="TODOS" />
+                          <asp:ListItem Text="Pendentes (Agendada)" Value="Agendada" />
+                          <asp:ListItem Text="Presentes" Value="Presente" />
+                          <asp:ListItem Text="Ausentes" Value="Ausente" />
+                      </asp:DropDownList>
+                      <asp:Label ID="lblTotalAlunos" runat="server" CssClass="card-secao-meta" Text="0 alunos"></asp:Label>
+                    </div>
                   </header>
 
                   <div class="tabela-wrapper">
                     <asp:GridView ID="gvAlunos" runat="server"
                         AutoGenerateColumns="False"
+                        DataKeyNames="IdMentoria"
                         CssClass="tabela-alunos"
                         GridLines="None"
                         OnRowCommand="gvAlunos_RowCommand">
                         <HeaderStyle CssClass="cabecalho-grid" />
+                        <EmptyDataTemplate>
+                            <div class="estado-vazio">
+                                Nenhum aluno encontrado para esta mentoria com o filtro selecionado.
+                            </div>
+                        </EmptyDataTemplate>
                         <Columns>
                             <asp:TemplateField HeaderText="Aluno">
                                 <ItemTemplate>
@@ -423,23 +495,32 @@
                                 </ItemTemplate>
                             </asp:TemplateField>
 
+                            <asp:TemplateField HeaderText="Matéria / horário">
+                                <ItemTemplate>
+                                    <div class="celula-mentoria">
+                                        <span class="mentoria-materia"><%# Eval("NomeMateria") %></span>
+                                        <span class="mentoria-data"><%# Eval("DataHorario") %></span>
+                                    </div>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+
                             <asp:TemplateField HeaderText="Situação">
                                 <HeaderStyle CssClass="coluna-situacao" />
                                 <ItemTemplate>
                                     <div class="grupo-situacao">
                                         <asp:LinkButton ID="btnPresente" runat="server"
                                             CommandName="Presente"
-                                            CommandArgument='<%# Eval("IdAluno") %>'
+                                            CommandArgument='<%# Eval("IdMentoria") %>'
                                             CausesValidation="false"
-                                            CssClass="btn-situacao btn-situacao--presente">
+                                            CssClass='<%# Eval("Status").ToString() == "Presente" ? "btn-situacao btn-situacao--presente-ativo" : "btn-situacao btn-situacao--presente" %>'>
                                             Presente
                                         </asp:LinkButton>
 
                                         <asp:LinkButton ID="btnAusente" runat="server"
                                             CommandName="Ausente"
-                                            CommandArgument='<%# Eval("IdAluno") %>'
+                                            CommandArgument='<%# Eval("IdMentoria") %>'
                                             CausesValidation="false"
-                                            CssClass="btn-situacao btn-situacao--ausente">
+                                            CssClass='<%# Eval("Status").ToString() == "Ausente" ? "btn-situacao btn-situacao--ausente-ativo" : "btn-situacao btn-situacao--ausente" %>'>
                                             Ausente
                                         </asp:LinkButton>
                                     </div>
@@ -450,9 +531,7 @@
                   </div>
 
                   <div class="rodape-tabela-alunos">
-                    <button type="button" class="btn-ver-mais" aria-label="Ver mais alunos">
-                      <img class="seta" src="img/seta.svg" alt="" />
-                    </button>
+                    <asp:Label ID="lblMensagem" runat="server" CssClass="mensagem-status" Visible="false"></asp:Label>
                   </div>
                 </section>
               </div>

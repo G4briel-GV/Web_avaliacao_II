@@ -116,3 +116,7 @@ C:\Users\Alexandre\Web_avaliacao_II\WEB_PROGRAMACAO_PII\WEB_PROGRAMACAO_PII\obj\
 C:\Users\Alexandre\Web_avaliacao_II\WEB_PROGRAMACAO_PII\WEB_PROGRAMACAO_PII\obj\Debug\WEB_PROG.57E63377.Up2Date
 C:\Users\Alexandre\Web_avaliacao_II\WEB_PROGRAMACAO_PII\WEB_PROGRAMACAO_PII\obj\Debug\WEB_PROGRAMACAO_PII.dll
 C:\Users\Alexandre\Web_avaliacao_II\WEB_PROGRAMACAO_PII\WEB_PROGRAMACAO_PII\obj\Debug\WEB_PROGRAMACAO_PII.pdb
+C:\Users\luiss\Web_avaliacao_II\WEB_PROGRAMACAO_PII\WEB_PROGRAMACAO_PII\obj\Debug\WEB_PROGRAMACAO_PII.csproj.AssemblyReference.cache
+C:\Users\luiss\Web_avaliacao_II\WEB_PROGRAMACAO_PII\WEB_PROGRAMACAO_PII\obj\Debug\WEB_PROGRAMACAO_PII.csproj.CoreCompileInputs.cache
+C:\Users\luiss\Web_avaliacao_II\WEB_PROGRAMACAO_PII\WEB_PROGRAMACAO_PII\obj\Debug\WEB_PROGRAMACAO_PII.dll
+C:\Users\luiss\Web_avaliacao_II\WEB_PROGRAMACAO_PII\WEB_PROGRAMACAO_PII\obj\Debug\WEB_PROGRAMACAO_PII.pdb

@@ -185,8 +185,9 @@
             <p class="text-abaixo">Altere as informações do aluno abaixo:</p>
             <div class="campos-aluno">
                 <div class="campo-linha">
-                    <asp:Label ID="lblAluno" runat="server" AssociatedControlID="ddlAluno" OnSelectedIndexChanged="ddlAluno_SelectedIndexChanged" Text="Aluno" CssClass="rotulo-campo"></asp:Label>
-                    <asp:DropDownList ID="ddlAluno" runat="server" AutoPostBack="true" CssClass="dropdown-campo">
+
+                    <asp:Label ID="lblAluno" runat="server" AssociatedControlID="ddlAluno" Text="Aluno" CssClass="rotulo-campo"></asp:Label>
+                    <asp:DropDownList ID="ddlAluno" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlAluno_SelectedIndexChanged" CssClass="dropdown-campo">
                     </asp:DropDownList>
                 </div>
                 <div class="campo-linha">
@@ -208,7 +209,7 @@
 
                     <asp:TemplateField HeaderText="Ações">
                         <ItemTemplate>
-                            <asp:Button ID="btnRemover" CommandName="Remover" runat="server" CommandArgument='<%# Eval("id_materia") %>' Text="Remover" CssClass="btn-base btn-remover" CausesValidation="false" />
+                            <asp:Button ID="btnRemover" runat="server" CommandArgument='<%# Container.DataItemIndex %>' Text="Remover" CommandName="Remover" CssClass="btn-base btn-remover" CausesValidation="false" />
                         </ItemTemplate>
                     </asp:TemplateField>
                 </Columns>
@@ -222,3 +223,4 @@
     </form>
 </body>
 </html>
+

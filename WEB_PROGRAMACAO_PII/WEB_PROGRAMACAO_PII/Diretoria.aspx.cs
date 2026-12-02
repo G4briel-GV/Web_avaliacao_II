@@ -74,7 +74,7 @@ namespace WEB_PROGRAMACAO_PII
             protected void btnAlterarAluno_Click(object sender, EventArgs e)
             {
                 Session.Abandon();
-                Response.Redirect("Login.aspx");
+                Response.Redirect("Diretor2.aspx");
             }
         }
     }

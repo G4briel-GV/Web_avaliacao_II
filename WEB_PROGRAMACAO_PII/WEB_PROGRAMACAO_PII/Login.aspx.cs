@@ -95,7 +95,7 @@ namespace WEB_PROGRAMACAO_PII
                 {
                     destino = "Diretoria.aspx";
                 }
-                Response.Redirect(destino, false);
+                Response.Redirect(destino);
                 Context.ApplicationInstance.CompleteRequest();
             }
             else

@@ -23,6 +23,7 @@ namespace TelaAluno
             if (!IsPostBack)
             {
                 CarregarProximaMentoria();
+                CarregarListaMentorias();
             }
         }
 
@@ -83,6 +84,38 @@ namespace TelaAluno
                         LblHorarioProxima.Text = "-";
                         LblStatus.Text = "-";
                     }
+                }
+            }
+        }
+
+        private void CarregarListaMentorias()
+        {
+            string sql = @"SELECT 
+                    mat.nome AS nome_disciplina,
+                    mentor.nome AS nome_mentor,
+                    CONVERT(VARCHAR(10), m.data, 103) AS data_formatada,
+                    CONVERT(VARCHAR(5), m.hora_inicio, 108) + ' - ' + CONVERT(VARCHAR(5), m.hora_final, 108) AS horario,
+                    CASE 
+                        WHEN m.data < CAST(GETDATE() AS DATE) THEN 'Realizada'
+                        ELSE m.status 
+                    END AS situacao
+                FROM Mentoria m
+                INNER JOIN Materia mat ON m.id_materia = mat.id_materia
+                INNER JOIN Aluno mentor ON m.id_mentor = mentor.id_aluno
+                WHERE m.id_aluno = @idAluno
+                  AND m.status <> 'Cancelada'
+                ORDER BY m.data DESC, m.hora_inicio DESC";
+
+            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@idAluno", Convert.ToInt32(Session["id_aluno"]));
+
+                conn.Open();
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    RptMentorias.DataSource = dr;
+                    RptMentorias.DataBind();
                 }
             }
         }

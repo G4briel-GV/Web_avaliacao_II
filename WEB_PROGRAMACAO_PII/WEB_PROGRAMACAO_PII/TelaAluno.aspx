@@ -158,37 +158,65 @@
         }
 
         .card-ausencia {
-         background-color: #f8f8f8;
-         border: 1px solid #e5eaed;
-         border-radius: 12px;
-         padding: 24px;
-         box-sizing: border-box;
-         max-width: 360px;
+            background-color: #f8f8f8;
+            border: 1px solid #e5eaed;
+            border-radius: 12px;
+            padding: 24px;
+            box-sizing: border-box;
+            max-width: 360px;
         }
 
         .titulo-ausencia {
-         margin: 0 0 12px 0;
-         font-size: 18px;
-         color: #364952;
+            margin: 0 0 12px 0;
+            font-size: 18px;
+            color: #364952;
         }
         .btn-ausencia{
-         width: 100%;
-         background-color: #ffffff;
-         color: #ad0f0a;
-         border: 1px solid #ad0f0a;
-         border-radius: 6px;
-         padding: 10px 16px;
-         font-size: 14px;
-         font-weight: bold;
-         cursor: pointer;
-         box-sizing: border-box;
+            width: 100%;
+            background-color: #ffffff;
+            color: #ad0f0a;
+            border: 1px solid #ad0f0a;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-sizing: border-box;
         }
         .obs-ausencia {
-         margin: 14px 0 0 0;
-         font-size: 13px;
-         color: #64747c;
+            margin: 14px 0 0 0;
+            font-size: 13px;
+            color: #64747c;
         }
 
+        .secao-lista {
+            margin-top: 32px;
+        }
+        .titulo-lista {
+            font-size: 20px;
+            color: #364952;
+            margin-bottom: 14px;
+        }
+        .item-lista {
+            background-color: #ffffff;
+            border: 1px solid #e5eaed;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item-titulo {
+            font-weight: bold;
+            font-size: 16px;
+            color: #364952;
+            display: block;
+        }
+        .item-detalhe {
+            font-size: 13px;
+            color: #64747c;
+        }
       </style>
     </head>
  <body>
@@ -266,6 +294,27 @@
                         <p class="obs-ausencia">Obs.: avise com antecedência.</p>
                     </div>
                 </section>
+
+                <section class="secao-lista">
+                <h2 class="titulo-lista">Todas as minhas mentorias</h2>
+
+                <asp:Repeater ID="RptMentorias" runat="server">
+                    <ItemTemplate>
+                        <div class="item-lista">
+                            <div>
+                                <span class="item-titulo"><%# Eval("nome_disciplina") %></span>
+                                <span class="item-detalhe">
+                                    Mentor: <%# Eval("nome_mentor") %> | 
+                                    Data: <%# Eval("data_formatada") %> | 
+                                    Horário: <%# Eval("horario") %>
+                                </span>
+                            </div>
+
+                            <span class="status-agendamento"><%# Eval("situacao") %></span>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </section>
             </main>
         </div>
     </form>
